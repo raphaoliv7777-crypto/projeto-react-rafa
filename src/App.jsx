@@ -1,8 +1,22 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
+
+const HEADERS = {
+  "X-Parse-Application-Id": import.meta.env.VITE_APP_ID,
+  "X-Parse-REST-API-Key": import.meta.env.VITE_REST_KEY,
+  "Content-Type": "application/json",
+};
+
+const URL = "https://parseapi.back4app.com/parse/classes/Tarefa";
 
 function App() {
   const [lista, setLista] = useState([]);
   const [texto, setTexto] = useState("");
+
+  useEffect(() => {
+    fetch(URL, { headers: HEADERS })
+      .then((r) => r.json())
+      .then((dados) => setLista(dados.results));
+  }, []);
 
   function adicionarTarefa() {
     if (texto) {
@@ -46,7 +60,7 @@ function App() {
                 className="flex justify-between bg-gray-100 my-2"
                 key={indice}
               >
-                <span className="p-1">{tarefa}</span>
+                <span className="p-1">{tarefa.titulo}</span>
                 {""}
                 <button
                   className="bg-red-600 text-white px-2 py-0.5 rounded cursor-pointer"
