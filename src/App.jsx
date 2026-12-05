@@ -15,19 +15,42 @@ function App() {
   useEffect(() => {
     fetch(URL, { headers: HEADERS })
       .then((r) => r.json())
-      .then((dados) => setLista(dados.results));
+      .then((dados) => {
+        console.log("Resposta Back4App:", dados);
+        setLista(dados.results || []);
+      })
+      .catch((erro) => console.error("Erro ao buscar:", erro));
   }, []);
 
   function adicionarTarefa() {
     if (texto) {
-      setLista([...lista, texto]);
-      setTexto("");
+      fetch(URL, {
+        method: "POST",
+        headers: HEADERS,
+        body: JSON.stringify({ titulo: texto }),
+      })
+        .then((r) => r.json())
+        .then((novaTarefa) => {
+          console.log("Resposta POST:", novaTarefa);
+          if (novaTarefa.objectId) {
+            setLista([
+              ...lista,
+              { objectId: novaTarefa.objectId, titulo: texto },
+            ]);
+            setTexto("");
+          }
+        });
     }
   }
 
-  function removerTarefa(indiceParaRemover) {
-    const novaLista = lista.filter((_, indice) => indice !== indiceParaRemover);
-    setLista(novaLista);
+  function removerTarefa(objectId) {
+    fetch(`${URL}/${objectId}`, {
+      method: "DELETE",
+      headers: HEADERS,
+    }).then(() => {
+      const novaLista = lista.filter((tarefa) => tarefa.objectId !== objectId);
+      setLista(novaLista);
+    });
   }
 
   return (
@@ -55,16 +78,16 @@ function App() {
             </button>
           </div>
           <ul>
-            {lista.map((tarefa, indice) => (
+            {lista.map((tarefa) => (
               <li
                 className="flex justify-between bg-gray-100 my-2"
-                key={indice}
+                key={tarefa.objectId}
               >
                 <span className="p-1">{tarefa.titulo}</span>
                 {""}
                 <button
                   className="bg-red-600 text-white px-2 py-0.5 rounded cursor-pointer"
-                  onClick={() => removerTarefa(indice)}
+                  onClick={() => removerTarefa(tarefa.objectId)}
                 >
                   delete
                 </button>
