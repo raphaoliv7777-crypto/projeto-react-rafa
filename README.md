@@ -1,16 +1,18 @@
-# React + Vite
+# 📋 Projeto Lista de Tarefas em React
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+**link para o site:** https://projeto-react-rafa.vercel.app/
 
-Currently, two official plugins are available:
+Uma aplicação web simples de lista feita com **React**, estilizada com **Tailwind CSS** e integrada ao **Back4app** para persistência de dados, com deploy contínuo na **Vercel**.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## ✨ Funcionalidades
 
-## React Compiler
+- Criar, listar e remover itens da lista
+- Integração com backend via **Back4app**
+- [x] Interface com estilização básica em **Tailwind CSS**
+- Deploy automático a cada `git push` na branch principal via **Vercel**
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## 🔐 Segurança e variáveis de ambiente
 
-## Expanding the Oxlint configuration
+As chaves de acesso e credenciais do **Back4app** são armazenadas em variáveis de ambiente (como `.env`) e ignoradas pelo Git por meio do `.gitignore`, evitando o envio de dados sensíveis para o repositório público.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+Na **Vercel**, as mesmas variáveis de ambiente são configuradas diretamente no painel do projeto para que o build e a aplicação funcionem em produção.
